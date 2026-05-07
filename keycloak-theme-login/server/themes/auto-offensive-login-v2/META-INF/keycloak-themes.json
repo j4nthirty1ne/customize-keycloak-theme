@@ -1,0 +1,8 @@
+{
+  "themes": [
+    {
+      "name": "auto-offensive-login-v2",
+      "types": ["login"]
+    }
+  ]
+}

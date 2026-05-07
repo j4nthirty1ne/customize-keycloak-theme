@@ -1,0 +1,22 @@
+{
+  "themes": [
+    {
+      "name": "auto-offensive-login",
+      "types": [
+        "login"
+      ]
+    },
+    {
+      "name": "auto-offensive-login-v2",
+      "types": [
+        "login"
+      ]
+    },
+    {
+      "name": "auto-offensive-login-v3",
+      "types": [
+        "login"
+      ]
+    }
+  ]
+}

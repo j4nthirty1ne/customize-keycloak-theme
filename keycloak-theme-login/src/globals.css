@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    @apply appearance-none bg-transparent border-0 outline-none;
+  }
+}
+
+@layer components {
+  .all-\[unset\] {
+    all: unset;
+  }
+}
+
+:root {
+  --base-text-bold-font-family: "Google Sans", Helvetica;
+  --base-text-bold-font-size: 16px;
+  --base-text-bold-font-style: normal;
+  --base-text-bold-font-weight: 400;
+  --base-text-bold-letter-spacing: 0px;
+  --base-text-bold-line-height: 28px;
+  --base-text-font-family: "Google Sans", Helvetica;
+  --base-text-font-size: 16px;
+  --base-text-font-style: normal;
+  --base-text-font-weight: 400;
+  --base-text-letter-spacing: 0px;
+  --base-text-line-height: 24px;
+  --base-text-meduim-font-family: "Google Sans", Helvetica;
+  --base-text-meduim-font-size: 16px;
+  --base-text-meduim-font-style: normal;
+  --base-text-meduim-font-weight: 500;
+  --base-text-meduim-letter-spacing: 0px;
+  --base-text-meduim-line-height: 34px;
+  --dark-small-font-family: "Google Sans", Helvetica;
+  --dark-small-font-size: 14px;
+  --dark-small-font-style: normal;
+  --dark-small-font-weight: 400;
+  --dark-small-letter-spacing: 0px;
+  --dark-small-line-height: 28px;
+  --des-bold-font-family: "Google Sans", Helvetica;
+  --des-bold-font-size: 20px;
+  --des-bold-font-style: normal;
+  --des-bold-font-weight: 700;
+  --des-bold-letter-spacing: 0px;
+  --des-bold-line-height: 28px;
+  --des-meduim-font-family: "Google Sans", Helvetica;
+  --des-meduim-font-size: 20px;
+  --des-meduim-font-style: normal;
+  --des-meduim-font-weight: 500;
+  --des-meduim-letter-spacing: 0px;
+  --des-meduim-line-height: 28px;
+  --description-font-family: "Google Sans", Helvetica;
+  --description-font-size: 20px;
+  --description-font-style: normal;
+  --description-font-weight: 400;
+  --description-letter-spacing: 0px;
+  --description-line-height: 28px;
+  --extra-small-bold-font-family: "Google Sans", Helvetica;
+  --extra-small-bold-font-size: 10px;
+  --extra-small-bold-font-style: normal;
+  --extra-small-bold-font-weight: 700;
+  --extra-small-bold-letter-spacing: 0px;
+  --extra-small-bold-line-height: 28px;
+  --extra-small-font-family: "Google Sans", Helvetica;
+  --extra-small-font-size: 10px;
+  --extra-small-font-style: normal;
+  --extra-small-font-weight: 400;
+  --extra-small-letter-spacing: 0px;
+  --extra-small-line-height: 28px;
+  --extra-small-meduim-font-family: "Google Sans", Helvetica;
+  --extra-small-meduim-font-size: 10px;
+  --extra-small-meduim-font-style: normal;
+  --extra-small-meduim-font-weight: 500;
+  --extra-small-meduim-letter-spacing: 0px;
+  --extra-small-meduim-line-height: 28px;
+  --h1-font-family: "Kantumruy Pro", Helvetica;
+  --h1-font-size: 80px;
+  --h1-font-style: normal;
+  --h1-font-weight: 700;
+  --h1-letter-spacing: 0px;
+  --h1-line-height: 112px;
+  --h2-font-family: "Kantumruy Pro", Helvetica;
+  --h2-font-size: 64px;
+  --h2-font-style: normal;
+  --h2-font-weight: 700;
+  --h2-letter-spacing: 0px;
+  --h2-line-height: 90px;
+  --h3-font-family: "Kantumruy Pro", Helvetica;
+  --h3-font-size: 48px;
+  --h3-font-style: normal;
+  --h3-font-weight: 700;
+  --h3-letter-spacing: 0px;
+  --h3-line-height: 66px;
+  --h4-font-family: "Kantumruy Pro", Helvetica;
+  --h4-font-size: 32px;
+  --h4-font-style: normal;
+  --h4-font-weight: 700;
+  --h4-letter-spacing: 0px;
+  --h4-line-height: 44px;
+  --h5-font-family: "Kantumruy Pro", Helvetica;
+  --h5-font-size: 24px;
+  --h5-font-style: normal;
+  --h5-font-weight: 700;
+  --h5-letter-spacing: 0px;
+  --h5-line-height: 36px;
+  --h6-font-family: "Kantumruy Pro", Helvetica;
+  --h6-font-size: 20px;
+  --h6-font-style: normal;
+  --h6-font-weight: 700;
+  --h6-letter-spacing: 0px;
+  --h6-line-height: 28px;
+  --hero-text-font-family: "Google Sans", Helvetica;
+  --hero-text-font-size: 96px;
+  --hero-text-font-style: normal;
+  --hero-text-font-weight: 700;
+  --hero-text-letter-spacing: -4.800000190734863px;
+  --hero-text-line-height: 96px;
+  --primary-color: rgba(0, 208, 178, 1);
+  --samller-font-family: "Google Sans", Helvetica;
+  --samller-font-size: 12px;
+  --samller-font-style: normal;
+  --samller-font-weight: 400;
+  --samller-letter-spacing: 0px;
+  --samller-line-height: 28px;
+  --small-bold-font-family: "Google Sans", Helvetica;
+  --small-bold-font-size: 14px;
+  --small-bold-font-style: normal;
+  --small-bold-font-weight: 700;
+  --small-bold-letter-spacing: 0px;
+  --small-bold-line-height: 20px;
+  --small-font-family: "Google Sans", Helvetica;
+  --small-font-size: 14px;
+  --small-font-style: normal;
+  --small-font-weight: 400;
+  --small-letter-spacing: 0px;
+  --small-line-height: 28px;
+  --smaller-12-28-font-family: "Google Sans", Helvetica;
+  --smaller-12-28-font-size: 12px;
+  --smaller-12-28-font-style: normal;
+  --smaller-12-28-font-weight: 400;
+  --smaller-12-28-letter-spacing: 0px;
+  --smaller-12-28-line-height: 19.799999237060547px;
+  --sub-des-bold-font-family: "Google Sans", Helvetica;
+  --sub-des-bold-font-size: 18px;
+  --sub-des-bold-font-style: normal;
+  --sub-des-bold-font-weight: 700;
+  --sub-des-bold-letter-spacing: 0px;
+  --sub-des-bold-line-height: 28px;
+  --sub-des-meduim-font-family: "Google Sans", Helvetica;
+  --sub-des-meduim-font-size: 18px;
+  --sub-des-meduim-font-style: normal;
+  --sub-des-meduim-font-weight: 500;
+  --sub-des-meduim-letter-spacing: 0px;
+  --sub-des-meduim-line-height: 28px;
+  --sub-description-font-family: "Google Sans", Helvetica;
+  --sub-description-font-size: 18px;
+  --sub-description-font-style: normal;
+  --sub-description-font-weight: 400;
+  --sub-description-letter-spacing: 0px;
+  --sub-description-line-height: 28px;
+  --variable-collection-accent-color: rgba(205, 221, 254, 0.3);
+  --variable-collection-ace-cent3: rgba(144, 201, 255, 1);
+  --variable-collection-background-color: rgba(246, 251, 246, 1);
+  --variable-collection-bg-color: rgba(247, 245, 240, 1);
+  --variable-collection-bg-sidebar: rgba(209, 250, 229, 0.5);
+  --variable-collection-blue100: rgba(32, 99, 147, 1);
+  --variable-collection-color: rgba(0, 0, 0, 0.2);
+  --variable-collection-color-nav: rgba(0, 0, 0, 0.2);
+  --variable-collection-dark-bg-home: rgba(0, 0, 0, 0.2);
+  --variable-collection-des-color: rgba(81, 92, 112, 1);
+  --variable-collection-gray-50: rgba(113, 113, 122, 1);
+  --variable-collection-gray-color: rgba(178, 181, 182, 1);
+  --variable-collection-pink: rgba(255, 77, 148, 1);
+  --variable-collection-primary-color: rgba(0, 208, 178, 1);
+  --variable-collection-red: rgba(219, 55, 55, 1);
+  --variable-collection-text-color: rgba(50, 46, 46, 1);
+  --variable-collection-white: rgba(255, 255, 255, 1);
+}
+
+:root {
+  --animate-spin: spin 1s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 8s infinite;
+}
+
+.animate-spin {
+  animation: var(--animate-spin);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes image-glow {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.74, 0.25, 0.76, 1);
+  }
+
+  10% {
+    opacity: 0.7;
+    animation-timing-function: cubic-bezier(0.12, 0.01, 0.08, 0.99);
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  90%,
+  to {
+    background-position: calc(-100% - var(--shimmer-width)) 0;
+  }
+
+  30%,
+  60% {
+    background-position: calc(100% + var(--shimmer-width)) 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
