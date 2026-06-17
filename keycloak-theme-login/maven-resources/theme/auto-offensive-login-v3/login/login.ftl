@@ -1,153 +1,514 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto-Offensive Login v2</title>
-    <link rel="stylesheet" href="${url.resourcesPath}/css/login.css">
-</head>
-<body>
-    <div class="auth-container">
-        <div class="auth-grid">
-            <aside class="brand-panel" aria-hidden="true">
-                <a href="${url.loginUrl}" class="brand-link light-logo-wrap">
-                    <img src="${url.resourcesPath}/images/Auto_Offensive_Light-mode.png" alt="Auto Offensive Logo" class="brand-logo light-logo">
-                </a>
-                <a href="${url.loginUrl}" class="brand-link dark-logo-wrap">
-                    <img src="${url.resourcesPath}/images/Auto_Offensive_Dark-mode.png" alt="Auto Offensive Logo" class="brand-logo dark-logo">
-                </a>
-                <img src="${url.resourcesPath}/images/fox-login.png" alt="Auto Offensive Mascot" class="mascot-image">
-            </aside>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Preview | Auto Offensive</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --panel: #ffffff;
+        --panel-border: rgba(226, 232, 240, 0.8);
+        --text: #0f172a;
+        --muted: #6b7280;
+        --primary: #2dd4bf;
+        --primary-hover: #14b8a6;
+        --input-bg: #f1f5f9;
+        --input-text: #334155;
+        --input-border: transparent;
+        --danger: #ef4444;
+        --shadow: 0 24px 60px rgba(148, 163, 184, 0.6);
+      }
 
-            <main class="form-panel">
-                <form id="kc-form-login" class="login-form" action="${url.loginAction}" method="post" novalidate>
-                    <h2 class="login-title">LOGIN</h2>
-                    <p class="subtitle">Please authorize your session to access the dashboard.</p>
+      @font-face {
+        font-family: "Google Sans";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: local("Google Sans"), local("GoogleSans"), local("Google Sans Text");
+      }
 
-                    <div class="field-block">
-                        <label for="username">EMAIL</label>
-                        <div class="input-wrap">
-                            <input
-                                type="text"
-                                id="username"
-                                name="username"
-                                value="${(login.username!'')}"
-                                autofocus
-                                autocomplete="username"
-                                placeholder="taluntun26@gmail.com"
-                                required
-                            >
-                            <span class="input-icon" aria-hidden="true">@</span>
-                        </div>
-                        <#if messagesPerField.existsError('username')>
-                            <p class="field-error">${kcSanitize(messagesPerField.get('username'))}</p>
-                        </#if>
-                    </div>
+      @font-face {
+        font-family: "Noto Sans Khmer";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: local("Noto Sans Khmer");
+      }
 
-                    <div class="field-block password-block">
-                        <div class="label-row">
-                            <label for="password">PASSWORD</label>
-                            <#if realm.resetPasswordAllowed?? && realm.resetPasswordAllowed>
-                                <a class="forgot-link" href="${url.loginResetCredentialsUrl}">Forgot Password</a>
-                            </#if>
-                        </div>
-                        <div class="input-wrap">
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                autocomplete="current-password"
-                                placeholder="••••••••••••"
-                                required
-                            >
-                            <button type="button" class="password-toggle" id="toggle-password" aria-label="Show password" aria-pressed="false">
-                                <span class="eye-icon eye-open" aria-hidden="true">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                                        <path d="M2 12s3.75-6 10-6 10 6 10 6-3.75 6-10 6-10-6-10-6z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
-                                    </svg>
-                                </span>
-                                <span class="eye-icon eye-closed" aria-hidden="true">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                                        <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                        <path d="M10.58 10.58a2 2 0 0 0 2.84 2.84" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                        <path d="M9.88 5.08A11.5 11.5 0 0 1 12 5c6.25 0 10 7 10 7a18.04 18.04 0 0 1-3.36 4.19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M6.61 6.61A17.97 17.97 0 0 0 2 12s3.75 7 10 7a11.53 11.53 0 0 0 5.39-1.39" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                        <#if messagesPerField.existsError('password')>
-                            <p class="field-error">${kcSanitize(messagesPerField.get('password'))}</p>
-                        </#if>
-                    </div>
+      @font-face {
+        font-family: "Hackdaddy";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: swap;
+        src: local("Hackdaddy");
+      }
 
-                    <button type="submit" class="login-btn">
-                        Login
-                        <span class="btn-icon" aria-hidden="true">↗</span>
-                    </button>
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #09090b;
+          --panel: #111114;
+          --panel-border: #374151;
+          --text: #ffffff;
+          --muted: #9ca3af;
+          --input-bg: #1f2937;
+          --input-text: #e5e7eb;
+          --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+      }
 
-                    <#assign loginBase=(url.loginUrl!'')>
-                    <#assign joiner=(loginBase?contains('?'))?then('&','?')>
-                    <#assign googleUrl=loginBase + joiner + 'kc_idp_hint=google'>
-                    <#assign githubUrl=loginBase + joiner + 'kc_idp_hint=github'>
-                    <#if social.providers??>
-                        <#list social.providers as p>
-                            <#if p.providerId == "google">
-                                <#assign googleUrl=p.loginUrl>
-                            <#elseif p.providerId == "github">
-                                <#assign githubUrl=p.loginUrl>
-                            </#if>
-                        </#list>
-                    </#if>
+      * {
+        box-sizing: border-box;
+      }
 
-                    <div class="divider">
-                        <div class="line"></div>
-                        <span>Or Secure Connect</span>
-                        <div class="line"></div>
-                    </div>
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Google Sans", "Noto Sans Khmer", sans-serif;
+      }
 
-                    <div class="social-row">
-                        <a href="${googleUrl}" class="social-btn">
-                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                                <path d="M17.64 9.2045c0-.6381-.0573-1.2518-.1636-1.8409H9v3.4814h4.8436c-.2086 1.125-.8427 2.0782-1.7959 2.7164v2.2581h2.9086c1.7018-1.5668 2.6836-3.874 2.6836-6.615z" fill="#4285F4"/>
-                                <path d="M9 18c2.43 0 4.4673-.8059 5.9564-2.1805l-2.9086-2.2581c-.8059.54-1.8368.8591-3.0477.8591-2.3441 0-4.3282-1.5831-5.036-3.7104H.9574v2.3318C2.4382 15.9832 5.4818 18 9 18z" fill="#34A853"/>
-                                <path d="M3.964 10.71c-.18-.54-.2827-1.1168-.2827-1.71s.1018-1.17.2827-1.71V4.9582H.9574C.3477 6.173 0 7.5482 0 9s.3477 2.827.9574 4.0418L3.964 10.71z" fill="#FBBC05"/>
-                                <path d="M9 3.5795c1.3214 0 2.5077.4541 3.4405 1.346l2.5814-2.5814C13.4632.8918 11.4259 0 9 0 5.4818 0 2.4382 2.0168.9574 4.9582L3.964 7.29C4.6718 5.1627 6.6559 3.5795 9 3.5795z" fill="#EA4335"/>
-                            </svg>
-                            <span>Google</span>
-                        </a>
+      .page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
 
-                        <a href="${githubUrl}" class="social-btn">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                            <span>GitHub</span>
-                        </a>
-                    </div>
+      .card {
+        width: 100%;
+        max-width: 1024px;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 1fr;
+      }
 
-                    <p class="register-row">
-                        Don't have Account ?
-                        <a href="/register" class="register-link">Create Account</a>
-                    </p>
-                </form>
-            </main>
+      @media (min-width: 900px) {
+        .card {
+          grid-template-columns: 1fr 1fr;
+          min-height: 640px;
+        }
+      }
+
+      .hero {
+        display: none;
+        position: relative;
+        padding: 32px;
+      }
+
+      @media (min-width: 900px) {
+        .hero {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          color: #ffffff;
+          background: url("${url.resourcesPath}/images/shadow.webp") center/cover no-repeat;
+        }
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .hero-logo {
+        height: 36px;
+        width: auto;
+      }
+
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.9);
+        padding: 6px 14px;
+        border-radius: 14px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 0;
+        font-family: "Hackdaddy", "Google Sans", "Noto Sans Khmer", sans-serif;
+      }
+
+      .form-panel {
+        padding: 40px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-top: 1px solid var(--panel-border);
+      }
+
+      @media (min-width: 900px) {
+        .form-panel {
+          border-top: 0;
+          border-left: 1px solid var(--panel-border);
+        }
+      }
+
+      .mobile-logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+
+      .mobile-logo img {
+        width: 140px;
+        height: auto;
+      }
+
+      @media (min-width: 900px) {
+        .mobile-logo {
+          display: none;
+        }
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 36px;
+        font-weight: 800;
+        font-family: "Hackdaddy", "Google Sans", "Noto Sans Khmer", sans-serif;
+      }
+
+      .subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .social-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 1px solid var(--panel-border);
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 14px;
+        border-radius: 14px;
+        text-decoration: none;
+        transition: background 150ms ease;
+      }
+
+      .social-button:hover {
+        background: rgba(148, 163, 184, 0.15);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 24px 0;
+      }
+
+      .divider-line {
+        height: 1px;
+        flex: 1;
+        background: var(--panel-border);
+      }
+
+      .divider-text {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .input {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--input-border);
+        background: var(--input-bg);
+        color: var(--input-text);
+        padding: 12px 14px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .input-wrap {
+        position: relative;
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        color: #94a3b8;
+        pointer-events: none;
+      }
+
+      .input:focus {
+        box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.3);
+      }
+
+      .error {
+        margin: 12px 0;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+        font-size: 14px;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 6px 0 18px;
+      }
+
+      .checkbox {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .checkbox input {
+        accent-color: var(--primary);
+      }
+
+      .link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 13px;
+      }
+
+      .primary-button {
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 700;
+        padding: 14px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+
+      .primary-button:hover {
+        background: var(--primary-hover);
+      }
+
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .logo-dark {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .logo-light {
+          display: none;
+        }
+
+        .logo-dark {
+          display: inline-block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="hero">
+          <div class="hero-content">
+            <a href="#" aria-label="Auto Offensive">
+              <img
+                src="${url.resourcesPath}/images/Auto_Offensive_Dark-mode.png"
+                alt="Auto Offensive"
+                class="hero-logo"
+              />
+            </a>
+            <a class="hero-link" href="https://auto-offensive.org/">Back to website -></a>
+          </div>
+          <p class="hero-copy">
+            Capturing Vulnerabilities,<br />
+            Creating Security
+          </p>
         </div>
-    </div>
 
-    <script>
-        (function () {
-            var input = document.getElementById('password');
-            var toggle = document.getElementById('toggle-password');
-            if (!input || !toggle) return;
-            toggle.addEventListener('click', function () {
-                var showing = input.type === 'text';
-                input.type = showing ? 'password' : 'text';
-                toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
-                toggle.setAttribute('aria-pressed', showing ? 'false' : 'true');
-                toggle.classList.toggle('is-visible', !showing);
-            });
-        })();
-    </script>
-</body>
+        <div class="form-panel">
+          <div class="mobile-logo">
+            <img
+              src="${url.resourcesPath}/images/Auto_Offensive_Light-mode.png"
+              alt="Auto Offensive"
+              class="logo-light"
+            />
+            <img
+              src="${url.resourcesPath}/images/Auto_Offensive_Dark-mode.png"
+              alt="Auto Offensive"
+              class="logo-dark"
+            />
+          </div>
+
+          <h1>Welcome back</h1>
+          <p class="subtitle">Resume your security console session.</p>
+
+          <#if social.providers??>
+            <#list social.providers as p>
+              <a class="social-button" href="${p.loginUrl}">
+                <#if p.alias == "google">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  </svg>
+                  <span>Continue with Google</span>
+                <#else>
+                  <span>Continue with ${p.displayName}</span>
+                </#if>
+              </a>
+            </#list>
+          </#if>
+
+          <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-text">Verification Required</div>
+            <div class="divider-line"></div>
+          </div>
+
+          <#if message?has_content>
+            <div class="error">${kcSanitize(message.summary)}</div>
+          </#if>
+
+          <form id="kc-form-login" action="${url.loginAction}" method="post" novalidate>
+            <div class="field">
+              <label for="username">Username or Email</label>
+              <div class="input-wrap">
+                <input
+                  class="input"
+                  id="username"
+                  name="username"
+                  type="text"
+                  value="${(login.username!'')}"
+                  autocomplete="username"
+                  autofocus
+                  required
+                />
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input
+                  class="input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M7 11V7a5 5 0 0 1 10 0v4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="row">
+              <#if realm.rememberMe?? && realm.rememberMe>
+                <label class="checkbox">
+                  <input
+                    type="checkbox"
+                    id="rememberMe"
+                    name="rememberMe"
+                    <#if login.rememberMe?? && login.rememberMe>checked</#if>
+                  />
+                  Remember me
+                </label>
+              </#if>
+              <#if realm.resetPasswordAllowed?? && realm.resetPasswordAllowed>
+                <a class="link" href="${url.loginResetCredentialsUrl}">Forgot password?</a>
+              </#if>
+            </div>
+
+            <button class="primary-button" type="submit">Log in</button>
+          </form>
+
+          <div class="footer">
+            No account? <a class="link" href="https://auto-offensive.vercel.app/register">Register</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
